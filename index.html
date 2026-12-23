@@ -3,135 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Margins — Community & Literacy</title>
+  <title>The Margins — Community &amp; Literacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f5;
-      --surface: #ffffff;
-      --ink: #1f1d1c;
-      --muted: #5d5753;
-      --accent: #3d348b;
-      --accent-soft: #eeeafd;
-      --border: #e6e0da;
-      --tag-bg: #fff3d6;
-      --tag-ink: #7a5200;
+      --bg: #f7f3ee;
+      --surface: #fffdfb;
+      --surface-2: #efe8df;
+      --ink: #1b1918;
+      --muted: #5d5650;
+      --plum: #34296b;
+      --plum-soft: #eae5fa;
+      --rose: #b84a62;
+      --rose-soft: #fae6eb;
+      --amber: #8a5a00;
+      --amber-soft: #fff1cc;
+      --line: rgba(27, 25, 24, 0.1);
+      --radius: 20px;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 74, 98, 0.1), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(52, 41, 107, 0.12), transparent 40%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border);
+
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 243, 238, 0.85);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
-    nav a {
-      margin-left: 16px; color: var(--muted); text-decoration: none; font-size: 0.95rem;
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
     }
-    nav a:hover { color: var(--ink); }
-    .hero { padding: 44px 0 28px; }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 14px; }
-    .hero p { color: var(--muted); max-width: 64ch; margin: 0 0 22px; }
-    .badge {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 600;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700; font-size: 1.35rem; color: var(--ink); text-decoration: none;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--plum), var(--rose));
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
-    .sub-list { margin: 8px 0 0; padding-left: 18px; color: var(--ink); font-size: 0.9rem; }
-    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
-    .section { margin-top: 40px; }
-    .section h2 { margin: 0 0 14px; font-size: 1.45rem; }
-    .status-pill {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: var(--tag-bg); color: var(--tag-ink); font-size: 0.8rem; font-weight: 700;
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav a {
+      text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; transition: 0.2s ease;
     }
-    .admin-box {
-      margin-top: 48px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px; display: none;
+    .nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; }
+    .hero-card {
+      background: linear-gradient(135deg, #271f52 0%, #3d2f7a 58%, #7d3b54 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: clamp(28px, 5vw, 54px);
+      box-shadow: 0 24px 60px rgba(39, 31, 82, 0.18);
+      position: relative;
+      overflow: hidden;
     }
-    .admin-box.active { display: block; }
-    input, button {
-      font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    .hero-card::after {
+      content: "";
+      position: absolute; right: -80px; bottom: -80px;
+      width: 260px; height: 260px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
     }
-    button { background: var(--accent); color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    .note { font-size: 0.86rem; color: var(--muted); margin-top: 10px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.08; margin: 18px 0 14px; max-width: 17ch;
+    }
+    .hero p {
+      margin: 0 0 26px; max-width: 56ch;
+      color: rgba(255, 255, 255, 0.88); font-size: 1.02rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 0.94rem;
+      text-decoration: none; border: 0; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-light { background: #fff; color: var(--plum); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-primary { background: var(--plum); color: #fff; }
+
+    /* Sections */
+    section.block { padding: 34px 0; }
+    .block-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .block-head h2 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -0.02em;
+    }
+    .block-head span { color: var(--muted); font-size: 0.92rem; }
+
+    /* Impact */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; box-shadow: 0 8px 24px rgba(27, 25, 24, 0.04);
+    }
+    .stat .num {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.3rem; font-weight: 700; color: var(--plum); line-height: 1;
+    }
+    .stat .label { margin-top: 8px; font-weight: 700; font-size: 1rem; }
+    .stat .desc { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Programs */
+    .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .prog {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prog:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(27, 25, 24, 0.07); }
+    .tag {
+      align-self: flex-start; padding: 5px 11px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      background: var(--plum-soft); color: var(--plum);
+    }
+    .prog:nth-child(2) .tag { background: var(--rose-soft); color: var(--rose); }
+    .prog h3 { margin: 2px 0 0; font-family: "Fraunces", Georgia, serif; font-size: 1.32rem; }
+    .prog p { margin: 0; color: var(--muted); font-size: 0.94rem; flex: 1; }
+    .sub {
+      margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--line);
+      font-size: 0.87rem; color: var(--ink);
+    }
+    .sub strong { color: var(--muted); font-weight: 700; display: block; margin-bottom: 4px; }
+
+    /* Upcoming */
+    .upcoming {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 28px; display: grid; gap: 12px;
+    }
+    .pill-warn {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber); font-size: 0.82rem; font-weight: 700;
+    }
+    .upcoming h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.5rem; }
+    .upcoming p { margin: 0; color: var(--muted); max-width: 68ch; }
+
+    /* Admin */
+    .admin-card {
+      margin-top: 24px; display: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+      padding: 28px; box-shadow: 0 12px 32px rgba(27, 25, 24, 0.06);
+    }
+    .admin-card.open { display: block; }
+    .admin-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .admin-row input {
+      flex: 1 1 240px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(27, 25, 24, 0.2); font-size: 0.95rem;
+    }
+    .msg-err { color: #a61b2b; font-size: 0.9rem; font-weight: 600; margin-top: 10px; }
+    .msg-ok {
+      margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+      background: var(--plum-soft); color: var(--plum); font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 56px; padding: 26px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.9rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">The Margins</div>
-      <nav>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>The Margins</a>
+      <nav class="nav">
         <a href="#impact">Impact</a>
         <a href="#programs">Programs</a>
         <a href="#upcoming">Upcoming</a>
         <a href="#admin">Admin</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <main id="top" class="wrap">
     <section class="hero">
-      <span class="badge">Semarang Chapter &amp; Community</span>
-      <h1>Reading, care, and shared stories at the margins.</h1>
-      <p>
-        A youth-led community initiative advancing literacy, creative play, critical reflection,
-        and solidarity—grounded in practical local outreach.
-      </p>
-    </section>
-
-    <section id="impact" class="section">
-      <h2>3-Month Impact</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="stat-num">30</div>
-          <p>Volunteers reached across community activities.</p>
-        </div>
-        <div class="card">
-          <div class="stat-num">2</div>
-          <p>Panti (orphanages) visited.</p>
-        </div>
-        <div class="card">
-          <div class="stat-num">~20</div>
-          <p>Children directly benefited.</p>
+      <div class="hero-card">
+        <span class="eyebrow">Semarang Chapter · Youth &amp; Literacy</span>
+        <h1>Stories, care, and space at the margins.</h1>
+        <p>
+          A community-driven initiative nurturing reading habits, creative expression, critical
+          reflection, and everyday solidarity.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="#programs">Explore Programs</a>
+          <a class="btn btn-ghost" href="#upcoming">RUANG TUMBUH</a>
         </div>
       </div>
     </section>
 
-    <section id="programs" class="section">
-      <h2>Core Programs</h2>
-      <div class="grid">
-        <article class="card">
+    <section id="impact" class="block">
+      <div class="block-head">
+        <h2>3-Month Impact</h2>
+        <span>Grounded local outreach</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">30</div>
+          <div class="label">Volunteers Reached</div>
+          <div class="desc">Youth contributors mobilized across activities.</div>
+        </div>
+        <div class="stat">
+          <div class="num">2</div>
+          <div class="label">Panti Visited</div>
+          <div class="desc">Local care homes partnered in person.</div>
+        </div>
+        <div class="stat">
+          <div class="num">~20</div>
+          <div class="label">Children Benefited</div>
+          <div class="desc">Direct participants in sessions and outreach.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="block">
+      <div class="block-head">
+        <h2>Core Programs</h2>
+        <span>Four main pillars</span>
+      </div>
+      <div class="programs">
+        <article class="prog">
+          <span class="tag">Pillar 01</span>
           <h3>Little Joys</h3>
           <p>
             Creates joyful and meaningful experiences for children through creative, recreational,
             and educational activities.
           </p>
-          <ul class="sub-list">
-            <li>Paint Your Dreams</li>
-          </ul>
+          <div class="sub">
+            <strong>Sub-initiatives</strong>
+            Paint Your Dreams
+          </div>
         </article>
 
-        <article class="card">
+        <article class="prog">
+          <span class="tag">Pillar 02</span>
           <h3>Open Pages</h3>
           <p>
             Promotes literacy and reading culture through book access, storytelling, reading
             activities, and educational initiatives.
           </p>
-          <ul class="sub-list">
-            <li>A Page to Keep</li>
-          </ul>
+          <div class="sub">
+            <strong>Sub-initiatives</strong>
+            A Page to Keep
+          </div>
         </article>
 
-        <article class="card">
+        <article class="prog">
+          <span class="tag">Pillar 03</span>
           <h3>Perspective Notes</h3>
           <p>
             Shares educational content, perspectives, and reflections on social issues,
@@ -139,7 +290,8 @@
           </p>
         </article>
 
-        <article class="card">
+        <article class="prog">
+          <span class="tag">Pillar 04</span>
           <h3>Shared Table</h3>
           <p>
             Builds solidarity and meaningful connections through food-sharing initiatives and
@@ -149,63 +301,67 @@
       </div>
     </section>
 
-    <section id="upcoming" class="section">
-      <h2>Upcoming Initiative</h2>
-      <div class="card">
-        <span class="status-pill">Planned · Not Yet Started</span>
-        <h3 style="margin-top: 10px;">RUANG TUMBUH</h3>
+    <section id="upcoming" class="block">
+      <div class="block-head">
+        <h2>Upcoming</h2>
+        <span>In planning</span>
+      </div>
+      <div class="upcoming">
+        <span class="pill-warn">Planned · Not Yet Started</span>
+        <h3>RUANG TUMBUH</h3>
         <p>
-          Currently in the planning stage. Designed as a collaborative foundational learning
-          initiative (English &amp; math) for children—schedule and rollout will be published once
-          officially launched.
+          Currently in the planning stage—not yet launched. Designed as a collaborative foundational
+          learning initiative for children once schedules and teams are finalized.
         </p>
       </div>
     </section>
 
-    <section id="admin" class="admin-box">
-      <h2>Admin Access</h2>
-      <p class="note">Restricted to the official chapter email.</p>
-      <form id="admin-form" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+    <section id="admin" class="admin-card">
+      <span class="tag">Restricted</span>
+      <h2 style="font-family:'Fraunces',Georgia,serif; margin:10px 0 6px;">Chapter Admin Gate</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.94rem;">
+        Enter the official chapter email to verify access notes.
+      </p>
+      <form id="admin-form" class="admin-row">
         <input id="admin-email" type="email" placeholder="themargins.id@gmail.com" required />
-        <button type="submit">Verify Access</button>
+        <button class="btn btn-primary" type="submit">Verify</button>
       </form>
-      <div id="admin-panel" style="display:none; margin-top:16px;">
-        <strong>Authorized:</strong> <span id="admin-active-email"></span>
-        <p class="note">
-          Content updates are managed via the <code>themarginsid</code> GitHub repository
-          (<code>index.html</code>).
-        </p>
+      <div id="admin-err" class="msg-err"></div>
+      <div id="admin-ok" class="msg-ok" style="display:none;">
+        Verified for <strong>themargins.id@gmail.com</strong>. Update content via
+        <code>index.html</code> in the <code>themarginsid</code> repository.
       </div>
-      <div id="admin-error" class="note" style="color:#9e1b1b;"></div>
     </section>
-  </div>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; width:100%;">
+      <span>The Margins · GitHub Pages</span>
+      <span>themargins.id@gmail.com</span>
+    </div>
+  </footer>
 
   <script>
-    const ALLOWED_ADMIN_EMAIL = "themargins.id@gmail.com";
+    const ALLOWED_EMAIL = "themargins.id@gmail.com";
+    const adminCard = document.getElementById("admin");
 
-    function syncAdminHash() {
-      const box = document.getElementById("admin");
-      if (window.location.hash === "#admin") {
-        box.classList.add("active");
-      }
+    function syncAdmin() {
+      if (window.location.hash === "#admin") adminCard.classList.add("open");
     }
-
-    window.addEventListener("hashchange", syncAdminHash);
-    syncAdminHash();
+    window.addEventListener("hashchange", syncAdmin);
+    syncAdmin();
 
     document.getElementById("admin-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const input = document.getElementById("admin-email").value.trim().toLowerCase();
-      const err = document.getElementById("admin-error");
-      const panel = document.getElementById("admin-panel");
-
-      if (input === ALLOWED_ADMIN_EMAIL) {
+      const val = document.getElementById("admin-email").value.trim().toLowerCase();
+      const err = document.getElementById("admin-err");
+      const ok = document.getElementById("admin-ok");
+      if (val === ALLOWED_EMAIL) {
         err.textContent = "";
-        panel.style.display = "block";
-        document.getElementById("admin-active-email").textContent = ALLOWED_ADMIN_EMAIL;
+        ok.style.display = "block";
       } else {
-        panel.style.display = "none";
-        err.textContent = "Access denied. Use the official email for this chapter.";
+        ok.style.display = "none";
+        err.textContent = "Email tidak sesuai dengan akses resmi chapter.";
       }
     });
   </script>

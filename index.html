@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Margins — Semarang Chapter | Youth-Led Education & Community Action</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--color-canvas)',
+            surface: 'var(--color-surface)',
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            sage: 'var(--color-sage)',
+            'sage-soft': 'var(--color-sage-soft)',
+            accent: 'var(--color-accent)',
+            'accent-dark': 'var(--color-accent-dark)',
+            ink: 'var(--color-ink)',
+            sand: 'var(--color-sand)',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-canvas: #F9F7F2;
+      --color-surface: #FFFFFF;
+      --color-primary: #1E3A2F;
+      --color-primary-dark: #152921;
+      --color-sage: #8FA89B;
+      --color-sage-soft: #E8EFEA;
+      --color-accent: #C97A5B;
+      --color-accent-dark: #B06548;
+      --color-ink: #1F2937;
+      --color-sand: #F0ECE3;
+    }
+
+    body {
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .arch-pattern {
+      background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 16%, transparent) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Admin drawer smooth slide */
+    #admin-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. LIVE ANNOUNCEMENT BANNER ==================== -->
+  <div id="top-banner" class="hidden w-full bg-primary text-white text-xs sm:text-sm py-2.5 px-4 transition-colors">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+      <span id="top-banner-text" class="font-medium"></span>
+      <a id="top-banner-link" href="#events" class="underline underline-offset-2 font-semibold text-white hover:opacity-85 inline-flex items-center gap-1">
+        <span id="top-banner-link-label">Learn more</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-primary/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Wordmark -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-serif font-bold text-base transition-transform group-hover:scale-105">
+            M
+          </span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-primary">The Margins</span>
+            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-sage font-semibold">Semarang Chapter</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink/80">
+          <a href="#about" class="hover:text-primary transition-colors">About</a>
+          <a href="#programs" class="hover:text-primary transition-colors">Programs</a>
+          <a href="#announcements" class="hover:text-primary transition-colors">Announcements</a>
+          <a href="#events" class="hover:text-primary transition-colors">Events</a>
+          <a href="#leadership" class="hover:text-primary transition-colors">Leadership</a>
+          <a href="#volunteer" class="hover:text-primary transition-colors">Volunteer</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2.5">
+          <a
+            href="#volunteer"
+            class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-accent transition-colors shadow-sm"
+          >
+            Join Us
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="lg:hidden p-2 rounded-xl text-primary hover:bg-sage-soft transition-colors"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-primary/10">
+        <div class="flex flex-col space-y-1 text-sm font-medium text-ink/90">
+          <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">About</a>
+          <a href="#programs" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">Programs</a>
+          <a href="#announcements" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">Announcements</a>
+          <a href="#events" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">Events</a>
+          <a href="#leadership" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">Leadership</a>
+          <a href="#volunteer" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary">Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 3. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden py-14 md:py-22 lg:py-26">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6 reveal visible">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-primary text-xs font-semibold uppercase tracking-widest">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              Youth-Led &middot; Banyumanik, Semarang
+            </div>
+
+            <h1 id="hero-headline" class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.12] tracking-tight text-primary">
+              Bridging Gaps Through <span class="italic text-accent font-medium">Youth-Led Education</span> &amp; Community Action
+            </h1>
+
+            <p id="hero-subheadline" class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl">
+              Based in Banyumanik, Semarang, Central Java, The Margins Semarang Chapter brings together young volunteers to deliver practical, compassionate, and zero-cost educational outreach where it matters most.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <a href="#programs" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white text-sm sm:text-base font-medium hover:bg-primary-dark transition-all shadow-sm">
+                Explore Programs
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#volunteer" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-primary/25 text-primary text-sm sm:text-base font-medium hover:bg-sage-soft transition-all">
+                Volunteer With Us
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Quick Stats Card -->
+          <div class="lg:col-span-5 reveal visible">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="absolute -inset-3 rounded-[2.25rem] arch-pattern opacity-70 -z-10"></div>
+
+              <div class="rounded-[2rem] bg-primary text-white p-7 sm:p-9 shadow-xl relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-accent/25"></div>
+                <div class="absolute bottom-6 -left-8 w-24 h-24 rounded-full bg-sage/25"></div>
+
+                <div class="relative z-10">
+                  <div class="flex items-center justify-between mb-6">
+                    <p class="text-xs uppercase tracking-[0.2em] text-white/70 font-medium">
+                      Chapter Snapshot
+                    </p>
+                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium">2026–2027</span>
+                  </div>
+
+                  <div class="space-y-6 divide-y divide-white/15">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <div>
+                        <p id="stat-1-value" class="font-serif text-4xl font-semibold">132+</p>
+                        <p id="stat-1-label" class="text-sm text-white/80 mt-1">Registered Volunteers</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium">Semarang</span>
+                    </div>
+
+                    <div class="pt-6 flex items-baseline justify-between gap-4">
+                      <div>
+                        <p id="stat-2-value" class="font-serif text-4xl font-semibold">2</p>
+                        <p id="stat-2-label" class="text-sm text-white/80 mt-1">Partner Orphanages</p>
+                      </div>
+                      <span class="text-xs text-white/75 text-right max-w-[140px]">Panti Pudakpayung &amp; Panti Grafika</span>
+                    </div>
+
+                    <div class="pt-6 flex items-baseline justify-between gap-4">
+                      <div>
+                        <p id="stat-3-value" class="font-serif text-3xl sm:text-4xl font-semibold text-accent">Weekly</p>
+                        <p id="stat-3-label" class="text-sm text-white/80 mt-1">Friday Learning Sessions</p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-accent/25 text-xs font-medium">Grades 1–6</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT US & MISSION ==================== -->
+    <section id="about" class="py-16 md:py-24 bg-sand/70 border-y border-primary/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+          <div class="lg:col-span-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">About Our Chapter</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary leading-tight">
+              Small, Consistent Acts That Create Lasting Change
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5 text-ink/85 text-base sm:text-lg leading-relaxed">
+            <p>
+              <strong>The Margins — Semarang Chapter</strong> is a youth-led community outreach and educational initiative rooted in Banyumanik, Semarang. We believe that meaningful social impact doesn't require massive budgets—it requires showing up consistently with empathy, structure, and a willingness to learn alongside the communities we serve.
+            </p>
+            <p>
+              By mobilizing students and young volunteers across Semarang, we design practical, zero-cost, high-impact programs focused on foundational literacy, numeracy, and creative well-being for children in local partner homes.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+                <p class="font-serif text-lg font-semibold text-primary mb-1">Zero-Cost Access</p>
+                <p class="text-sm text-ink/75 leading-relaxed">Free learning sessions powered by community generosity and youth time.</p>
+              </div>
+              <div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+                <p class="font-serif text-lg font-semibold text-primary mb-1">Practical Focus</p>
+                <p class="text-sm text-ink/75 leading-relaxed">Hands-on English, math, and creative workshops tailored to confidence.</p>
+              </div>
+              <div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+                <p class="font-serif text-lg font-semibold text-primary mb-1">Youth Volunteerism</p>
+                <p class="text-sm text-ink/75 leading-relaxed">A welcoming space for Semarang students to lead, collaborate, and grow.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FLAGSHIP PROGRAM: RUANG TUMBUH ==================== -->
+    <section id="programs" class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Our Flagship Program</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary leading-tight">
+            RUANG TUMBUH
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-ink/80 leading-relaxed">
+            An educational collaboration between <strong>The Margins</strong>, <strong>Jejak Ide</strong>, and <strong>State of Youth</strong> teaching foundational English and mathematics every Friday to grades 1–6 students at two partner homes in Semarang.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="rounded-3xl bg-surface border border-primary/10 p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-sage-soft text-primary flex items-center justify-center mb-5">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-sage mb-2">Focus Area</p>
+            <h3 class="font-serif text-xl font-semibold text-primary mb-2">Foundational English &amp; Math</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Interactive, encouraging lessons designed for grades 1–6 students to build core numeracy skills and everyday English vocabulary.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-surface border border-primary/10 p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-accent/15 text-accent flex items-center justify-center mb-5">
+              <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Schedule</p>
+            <h3 class="font-serif text-xl font-semibold text-primary mb-2">Every Friday</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Consistent weekly sessions giving both students and volunteer mentors time to build genuine trust and steady learning progress.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-surface border border-primary/10 p-7 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-sage mb-2">Partner Homes</p>
+            <h3 class="font-serif text-xl font-semibold text-primary mb-2">Panti Pudakpayung &amp; Panti Grafika</h3>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Delivered alongside Jejak Ide and State of Youth at two welcoming partner orphanages right here in Semarang.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ANNOUNCEMENTS & UPDATES (DYNAMIC) ==================== -->
+    <section id="announcements" class="py-16 md:py-24 bg-sage-soft/50 border-y border-primary/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Latest Updates</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary">
+              Announcements &amp; Updates
+            </h2>
+          </div>
+          <p class="text-sm text-ink/70 max-w-sm">
+            Stay up to date with volunteer calls, briefing schedules, and chapter news. Managed live via the Admin Panel.
+          </p>
+        </div>
+
+        <div id="announcements-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. UPCOMING & RECENT EVENTS (DYNAMIC) ==================== -->
+    <section id="events" class="py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Community Calendar</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary leading-tight">
+              Upcoming &amp; Recent Events
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-ink/75 max-w-md">
+            Join us on the ground in Semarang—whether it's a large-scale volunteer gathering or an intimate creative workshop.
+          </p>
+        </div>
+
+        <div id="events-list" class="grid grid-cols-1 lg:grid-cols-2 gap-7 reveal">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. LEADERSHIP / TEAM SECTION ==================== -->
+    <section id="leadership" class="py-16 md:py-24 bg-sand/70 border-y border-primary/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Our Leadership</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary">
+            Meet the Semarang Chapter Leads
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-ink/75">
+            Dedicated youth organizers guiding community partnerships, volunteer coordination, and weekly sessions in Banyumanik and beyond.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto reveal">
+          <div class="rounded-3xl bg-surface border border-primary/10 p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-24 h-24 rounded-full bg-primary text-white font-serif text-3xl font-semibold flex items-center justify-center mx-auto mb-5 ring-4 ring-sage-soft">
+              D
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-primary">Dhea</h3>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent mt-1 mb-3">Chapter Lead</p>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Leading chapter vision, external collaborations, and grassroots community outreach across Semarang.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-surface border border-primary/10 p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-24 h-24 rounded-full bg-sage text-white font-serif text-3xl font-semibold flex items-center justify-center mx-auto mb-5 ring-4 ring-sage-soft">
+              N
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-primary">Nita</h3>
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent mt-1 mb-3">Co-Lead</p>
+            <p class="text-sm text-ink/75 leading-relaxed">
+              Supporting volunteer operations, program continuity, and warm on-the-ground experiences for every session.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. VOLUNTEER INTEREST / REGISTRATION FORM ==================== -->
+    <section id="volunteer" class="py-16 md:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-[2rem] bg-surface border border-primary/10 p-7 sm:p-10 md:p-12 shadow-sm">
+          <div class="text-center max-w-xl mx-auto mb-9">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Get Involved</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary">
+              Volunteer With Us
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-ink/75">
+              Ready to make a meaningful difference in Semarang? Leave your details below and our chapter team will reach out via WhatsApp.
+            </p>
+          </div>
+
+          <form id="volunteer-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="v-name" class="block text-sm font-medium text-primary mb-1.5">Full Name</label>
+                <input type="text" id="v-name" required placeholder="e.g., Abygail Sharone"
+                  class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" />
+              </div>
+
+              <div>
+                <label for="v-institution" class="block text-sm font-medium text-primary mb-1.5">School / Institution</label>
+                <input type="text" id="v-institution" required placeholder="e.g., Universitas Diponegoro"
+                  class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="v-whatsapp" class="block text-sm font-medium text-primary mb-1.5">WhatsApp Number</label>
+                <input type="tel" id="v-whatsapp" required placeholder="e.g., 081234567890"
+                  class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" />
+              </div>
+
+              <div>
+                <label for="v-role" class="block text-sm font-medium text-primary mb-1.5">Role / Area of Interest</label>
+                <select id="v-role" required
+                  class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition">
+                  <option value="" disabled selected>Select an area</option>
+                  <option value="Event Volunteer (GG BERAKSI 4.0)">Event Volunteer (GG BERAKSI 4.0)</option>
+                  <option value="Teaching Mentor (RUANG TUMBUH)">Teaching Mentor (RUANG TUMBUH)</option>
+                  <option value="Documentation & Media">Documentation &amp; Media</option>
+                  <option value="Community & Partnerships">Community &amp; Partnerships</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="v-notes" class="block text-sm font-medium text-primary mb-1.5">Short Note (Optional)</label>
+              <textarea id="v-notes" rows="2" placeholder="Tell us briefly why you'd like to join..."
+                class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-full bg-primary text-white text-sm sm:text-base font-medium hover:bg-accent transition-colors shadow-sm cursor-pointer">
+                Submit Volunteer Interest
+              </button>
+            </div>
+            <p id="form-error" class="hidden text-center text-sm text-accent-dark font-medium"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="bg-primary text-white/90 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center font-serif font-bold text-sm">M</span>
+            <span class="font-serif text-xl font-semibold text-white">The Margins — Semarang Chapter</span>
+          </div>
+          <p class="text-sm text-white/75 leading-relaxed max-w-sm">
+            Youth-led community outreach and educational initiative rooted in Banyumanik, Semarang, Central Java.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li><a href="#about" class="hover:text-accent transition-colors">About Us</a></li>
+            <li><a href="#programs" class="hover:text-accent transition-colors">RUANG TUMBUH</a></li>
+            <li><a href="#announcements" class="hover:text-accent transition-colors">Announcements</a></li>
+            <li><a href="#events" class="hover:text-accent transition-colors">Events</a></li>
+            <li><a href="#volunteer" class="hover:text-accent transition-colors">Join Us</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mb-4">Connect</h4>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4 text-accent"></i>
+                Instagram (@themargins.smg)
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4 text-accent"></i>
+                WhatsApp (Chapter PIC)
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-2 text-white/75">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
+              Banyumanik, Semarang, Central Java
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <p>&copy; 2026 The Margins — Semarang Chapter. All rights reserved.</p>
+        <p>Youth-Led Education &amp; Community Action</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== EVENT DETAILS MODAL ==================== -->
+  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+    <div class="bg-surface text-ink rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl border border-primary/15 relative">
+      <button id="close-event-modal" type="button" aria-label="Close event details" class="absolute top-5 right-5 p-2 rounded-full hover:bg-sage-soft text-primary transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span id="modal-event-status" class="inline-block px-3 py-1 rounded-full bg-accent/15 text-accent text-xs font-semibold uppercase tracking-wider mb-3">
+        Upcoming Event
+      </span>
+      <h3 id="modal-event-title" class="font-serif text-2xl sm:text-3xl font-semibold text-primary mb-4">
+        GG BERAKSI 4.0
+      </h3>
+
+      <div class="bg-sand/70 rounded-2xl p-4 space-y-2 text-sm text-ink/85 mb-5">
+        <p><strong class="text-primary">Date:</strong> <span id="modal-event-date"></span></p>
+        <p><strong class="text-primary">Time:</strong> <span id="modal-event-time"></span></p>
+        <p><strong class="text-primary">Location:</strong> <span id="modal-event-location"></span></p>
+      </div>
+
+      <p id="modal-event-desc" class="text-sm text-ink/80 leading-relaxed mb-6"></p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="modal-register-link" href="#volunteer" class="flex-1 inline-flex items-center justify-center px-6 py-3 rounded-full bg-primary text-white text-sm font-semibold hover:bg-accent transition-colors">
+          Register Interest
+        </a>
+        <button id="modal-close-btn" type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-primary/20 text-primary text-sm font-medium hover:bg-sage-soft transition-colors cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HIDDEN ADMIN LOGIN MODAL ==================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-surface text-ink rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-primary/15 relative">
+      <button id="close-login-modal" type="button" aria-label="Close login" class="absolute top-5 right-5 p-2 rounded-full hover:bg-sage-soft text-primary transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-primary leading-tight">Owner Access</h3>
+          <p class="text-xs text-ink/60">The Margins — Semarang Chapter</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div id="login-email-group">
+          <label for="admin-email" class="block text-xs font-semibold text-primary mb-1">Admin Email</label>
+          <input id="admin-email" type="email" required placeholder="dhearahmawati783@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-canvas text-sm focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary" />
+        </div>
+        <div>
+          <label for="admin-password" class="block text-xs font-semibold text-primary mb-1">Password</label>
+          <input id="admin-password" type="password" required placeholder="Enter your password"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-canvas text-sm focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary" />
+        </div>
+        <p id="admin-login-hint" class="text-[11px] text-ink/60 bg-sand/80 px-3 py-2 rounded-xl">
+          Restricted to authorized chapter owner email only.
+        </p>
+        <p id="admin-login-error" class="hidden text-xs text-accent-dark font-medium"></p>
+        <button type="submit" class="w-full py-3 rounded-full bg-primary text-white text-sm font-semibold hover:bg-accent transition-colors cursor-pointer">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL SLIDE-OVER DRAWER ==================== -->
+  <div id="admin-backdrop" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs"></div>
+
+  <aside id="admin-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-2xl bg-surface shadow-2xl transform translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-primary/10 bg-canvas">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h2 class="font-serif text-lg font-semibold text-primary leading-tight">Admin Panel</h2>
+          <p class="text-[11px] text-ink/60 flex items-center gap-1.5">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-status">Connecting storage...</span>
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="admin-logout-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-primary/20 text-xs font-medium text-primary hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-colors cursor-pointer" title="Sign Out & Lock Panel">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Lock</span>
+        </button>
+        <button id="close-admin-btn" class="p-2 rounded-xl hover:bg-sage-soft text-primary transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex overflow-x-auto border-b border-primary/10 px-4 bg-canvas/60 text-xs sm:text-sm font-medium">
+      <button data-tab="announcements" class="admin-tab px-4 py-3 border-b-2 border-primary text-primary whitespace-nowrap cursor-pointer">
+        Announcements
+      </button>
+      <button data-tab="events" class="admin-tab px-4 py-3 border-b-2 border-transparent text-ink/65 hover:text-primary whitespace-nowrap cursor-pointer">
+        Events
+      </button>
+      <button data-tab="appearance" class="admin-tab px-4 py-3 border-b-2 border-transparent text-ink/65 hover:text-primary whitespace-nowrap cursor-pointer">
+        Appearance &amp; Content
+      </button>
+      <button data-tab="volunteers" class="admin-tab px-4 py-3 border-b-2 border-transparent text-ink/65 hover:text-primary whitespace-nowrap cursor-pointer">
+        Volunteers (<span id="volunteer-count-badge">0</span>)
+      </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- TAB 1: ANNOUNCEMENTS -->
+      <div id="tab-announcements" class="admin-tab-panel space-y-5">
+        <form id="admin-announcement-form" class="bg-canvas p-5 rounded-2xl border border-primary/10 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 id="ann-form-title" class="font-semibold text-sm text-primary">Add New Announcement</h3>
+            <button type="button" id="ann-cancel-edit" class="hidden text-xs text-ink/60 hover:text-accent cursor-pointer">Cancel edit</button>
+          </div>
+          <input type="hidden" id="ann-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="ann-title" type="text" required placeholder="Announcement title"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+            <select id="ann-category"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary">
+              <option value="Volunteer Call">Volunteer Call</option>
+              <option value="Announcement">Announcement</option>
+              <option value="Update">Update</option>
+            </select>
+          </div>
+          <input id="ann-date" type="text" placeholder="Date (e.g., Dec 23, 2026)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          <textarea id="ann-desc" rows="2" required placeholder="Short description or details..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary"></textarea>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 text-xs text-ink/80 cursor-pointer">
+              <input id="ann-active" type="checkbox" checked class="rounded accent-primary" />
+              Active (visible on website)
+            </label>
+            <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer">
+              Save Announcement
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-announcements-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: EVENTS -->
+      <div id="tab-events" class="admin-tab-panel hidden space-y-5">
+        <form id="admin-event-form" class="bg-canvas p-5 rounded-2xl border border-primary/10 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 id="evt-form-title" class="font-semibold text-sm text-primary">Add New Event</h3>
+            <button type="button" id="evt-cancel-edit" class="hidden text-xs text-ink/60 hover:text-accent cursor-pointer">Cancel edit</button>
+          </div>
+          <input type="hidden" id="evt-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="evt-title" type="text" required placeholder="Event title"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+            <select id="evt-status"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary">
+              <option value="Upcoming">Upcoming</option>
+              <option value="Recent">Recent</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="evt-date" type="text" required placeholder="Date (e.g., Friday, Jan 1, 2027)"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+            <input id="evt-time" type="text" placeholder="Time (e.g., 07.00 - finish)"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          </div>
+          <input id="evt-location" type="text" required placeholder="Location"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          <textarea id="evt-desc" rows="2" required placeholder="Event description..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary"></textarea>
+          <input id="evt-link" type="text" placeholder="Registration link (optional, defaults to #volunteer)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2 rounded-full bg-primary text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer">
+              Save Event
+            </button>
+          </div>
+        </form>
+
+        <div id="admin-events-list" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: APPEARANCE & CONTENT -->
+      <div id="tab-appearance" class="admin-tab-panel hidden space-y-6">
+        <!-- Theme Presets -->
+        <div class="bg-canvas p-5 rounded-2xl border border-primary/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm text-primary">Theme &amp; Color Palette</h3>
+            <button id="reset-defaults-btn" type="button" class="text-xs text-accent hover:underline font-medium cursor-pointer">
+              Reset to Defaults
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-preset="forest" class="preset-btn flex items-center gap-2.5 p-3 rounded-xl border border-primary/15 bg-surface hover:border-primary text-left cursor-pointer">
+              <span class="flex -space-x-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#1F4234] border border-white"></span>
+                <span class="w-5 h-5 rounded-full bg-[#C86D51] border border-white"></span>
+              </span>
+              <span class="text-xs font-medium">Forest &amp; Terracotta</span>
+            </button>
+            <button type="button" data-preset="sage" class="preset-btn flex items-center gap-2.5 p-3 rounded-xl border border-primary/15 bg-surface hover:border-primary text-left cursor-pointer">
+              <span class="flex -space-x-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#3D5A52] border border-white"></span>
+                <span class="w-5 h-5 rounded-full bg-[#D4956A] border border-white"></span>
+              </span>
+              <span class="text-xs font-medium">Soft Sage &amp; Cream</span>
+            </button>
+            <button type="button" data-preset="espresso" class="preset-btn flex items-center gap-2.5 p-3 rounded-xl border border-primary/15 bg-surface hover:border-primary text-left cursor-pointer">
+              <span class="flex -space-x-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#3E2C23] border border-white"></span>
+                <span class="w-5 h-5 rounded-full bg-[#C26D4A] border border-white"></span>
+              </span>
+              <span class="text-xs font-medium">Warm Espresso</span>
+            </button>
+            <button type="button" data-preset="midnight" class="preset-btn flex items-center gap-2.5 p-3 rounded-xl border border-primary/15 bg-surface hover:border-primary text-left cursor-pointer">
+              <span class="flex -space-x-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#1E293B] border border-white"></span>
+                <span class="w-5 h-5 rounded-full bg-[#E06D5E] border border-white"></span>
+              </span>
+              <span class="text-xs font-medium">Midnight &amp; Coral</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-primary/15 text-xs">
+              <span>Primary Color</span>
+              <input id="custom-primary" type="color" value="#1F4234" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-primary/15 text-xs">
+              <span>Accent Color</span>
+              <input id="custom-accent" type="color" value="#C86D51" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Top Banner Editor -->
+        <div class="bg-canvas p-5 rounded-2xl border border-primary/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sm text-primary">Top Announcement Banner</h3>
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+              <input id="edit-banner-show" type="checkbox" class="rounded accent-primary" />
+              Show Banner
+            </label>
+          </div>
+          <input id="edit-banner-text" type="text" placeholder="Banner message..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="edit-banner-link-label" type="text" placeholder="Link label (e.g., Register)"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+            <input id="edit-banner-link" type="text" placeholder="Link URL (e.g., #events)"
+              class="px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          </div>
+        </div>
+
+        <!-- Hero & Stats Editor -->
+        <div class="bg-canvas p-5 rounded-2xl border border-primary/10 space-y-3">
+          <h3 class="font-semibold text-sm text-primary">Hero Copy &amp; Quick Stats</h3>
+          <input id="edit-hero-headline" type="text" placeholder="Hero Headline"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary" />
+          <textarea id="edit-hero-subheadline" rows="2" placeholder="Hero Subheadline"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-primary/20 bg-surface text-sm focus:outline-none focus:border-primary"></textarea>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="edit-stat-1-val" type="text" placeholder="Stat 1" class="px-3 py-2 rounded-xl border border-primary/20 bg-surface text-xs" />
+            <input id="edit-stat-2-val" type="text" placeholder="Stat 2" class="px-3 py-2 rounded-xl border border-primary/20 bg-surface text-xs" />
+            <input id="edit-stat-3-val" type="text" placeholder="Stat 3" class="px-3 py-2 rounded-xl border border-primary/20 bg-surface text-xs" />
+          </div>
+          <div class="flex justify-end pt-2">
+            <button id="save-settings-btn" type="button" class="px-6 py-2.5 rounded-full bg-primary text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer">
+              Save Appearance &amp; Content
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: VOLUNTEERS -->
+      <div id="tab-volunteers" class="admin-tab-panel hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-sm text-primary">Volunteer Interest Submissions</h3>
+            <span class="text-xs text-ink/60">Submitted via public form</span>
+          </div>
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Export CSV
+          </button>
+        </div>
+        <div id="admin-volunteers-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 hidden max-w-sm rounded-2xl bg-primary text-white px-5 py-3.5 shadow-xl border border-white/15">
+    <div class="flex items-center gap-3">
+      <span class="w-6 h-6 rounded-full bg-accent text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+      <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ----- DEFAULT SEED DATA -----
+    const THEME_PRESETS = {
+      forest: { primary: '#1E3A2F', accent: '#C97A5B', canvas: '#F9F7F2', sand: '#F0ECE3', sage: '#8FA89B', sageSoft: '#E8EFEA' },
+      sage: { primary: '#3D5A52', accent: '#D4956A', canvas: '#F8FAF8', sand: '#ECEFE9', sage: '#7B9B8E', sageSoft: '#E4ECE8' },
+      espresso: { primary: '#3E2C23', accent: '#C26D4A', canvas: '#FAF7F2', sand: '#EFE8DC', sage: '#8C7B6B', sageSoft: '#EFE9E1' },
+      midnight: { primary: '#1E293B', accent: '#E06D5E', canvas: '#F8FAFC', sand: '#EEF2F6', sage: '#64748B', sageSoft: '#E2E8F0' },
+    };
+
+    const DEFAULT_SETTINGS = {
+      bannerShow: true,
+      bannerText: 'Urgent Volunteer Call: GG BERAKSI 4.0 — Friday, 1 January 2027 at Simpang Lima Semarang!',
+      bannerLinkLabel: 'View Details',
+      bannerLink: '#events',
+      heroHeadline: 'Bridging Gaps Through Youth-Led Education & Community Action',
+      heroSubheadline: 'Based in Banyumanik, Semarang, Central Java, The Margins Semarang Chapter brings together young volunteers to deliver practical, compassionate, and zero-cost educational outreach where it matters most.',
+      stat1Val: '132+',
+      stat2Val: '2',
+      stat3Val: 'Weekly',
+      primaryColor: '#1E3A2F',
+      accentColor: '#C97A5B',
+      preset: 'forest',
+    };
+
+    const DEFAULT_ANNOUNCEMENTS = [
+      {
+        id: 'seed-ann-1',
+        title: 'Volunteer Registration Open: GG BERAKSI 4.0',
+        category: 'Volunteer Call',
+        date: 'Dec 23, 2026',
+        description: 'We are welcoming volunteers for our New Year community action at Lapangan Pancasila Simpang Lima Semarang. Register your interest via the form below!',
+        active: true,
+      },
+      {
+        id: 'seed-ann-2',
+        title: 'RUANG TUMBUH Weekly Schedule Update',
+        category: 'Update',
+        date: 'Dec 18, 2026',
+        description: 'Friday English and Math sessions continue with our partners at Panti Pudakpayung and Panti Grafika. New mentors are always welcome.',
+        active: true,
+      },
+    ];
+
+    const DEFAULT_EVENTS = [
+      {
+        id: 'seed-evt-1',
+        title: 'GG BERAKSI 4.0',
+        status: 'Upcoming',
+        date: 'Friday, 1 January 2027',
+        time: '07.00 - selesai',
+        location: 'Lapangan Pancasila Simpang Lima Semarang',
+        description: 'Kick off the new year with collective youth action! Connect with fellow volunteers across Semarang for a morning of community engagement and hands-on service at the heart of the city.',
+        link: '#volunteer',
+      },
+      {
+        id: 'seed-evt-2',
+        title: 'Where Kindness Blooms',
+        status: 'Recent',
+        date: 'December 12, 2026',
+        time: 'Afternoon Session',
+        location: 'Panti Asuhan Riyadhut Tholibin, Banyumanik',
+        description: 'A heartwarming volunteer totebag-decorating and charity event bringing creativity, laughter, and shared generosity to the children of Panti Asuhan Riyadhut Tholibin.',
+        link: '#volunteer',
+      },
+    ];
+
+    // ----- APP STATE -----
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      announcements: [...DEFAULT_ANNOUNCEMENTS],
+      events: [...DEFAULT_EVENTS],
+      volunteers: [],
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let usingFirebase = false;
+    let isAdminAuthenticated = false;
+    // Strict owner-only email allowlist (case-insensitive)
+    const ALLOWED_ADMIN_EMAIL = 'dhearahmawati783@gmail.com';
+    // SHA-256 hex digest for preview/local verification (plaintext password is never stored in code)
+    const OWNER_PASSWORD_SHA256 = 'a4e2638768788687f35b43c1941240a978271b94e64a353610018e54563339f2';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'the-margins-semarang';
+
+    // Helper: compute SHA-256 hex digest using Web Crypto API
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function applyTheme(settings) {
+      const preset = THEME_PRESETS[settings.preset] || THEME_PRESETS.forest;
+      const root = document.documentElement;
+      root.style.setProperty('--color-primary', settings.primaryColor || preset.primary);
+      root.style.setProperty('--color-accent', settings.accentColor || preset.accent);
+      root.style.setProperty('--color-canvas', preset.canvas);
+      root.style.setProperty('--color-sand', preset.sand);
+      root.style.setProperty('--color-sage', preset.sage);
+      root.style.setProperty('--color-sage-soft', preset.sageSoft);
+    }
+
+    // ----- RENDER PUBLIC UI -----
+    function renderAll() {
+      const s = state.settings;
+      applyTheme(s);
+
+      // Top banner
+      const banner = document.getElementById('top-banner');
+      if (s.bannerShow && s.bannerText) {
+        banner.classList.remove('hidden');
+        document.getElementById('top-banner-text').textContent = s.bannerText;
+        document.getElementById('top-banner-link-label').textContent = s.bannerLinkLabel || 'Learn more';
+        document.getElementById('top-banner-link').href = s.bannerLink || '#events';
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Hero & stats
+      document.getElementById('hero-headline').textContent = s.heroHeadline;
+      document.getElementById('hero-subheadline').textContent = s.heroSubheadline;
+      document.getElementById('stat-1-value').textContent = s.stat1Val;
+      document.getElementById('stat-2-value').textContent = s.stat2Val;
+      document.getElementById('stat-3-value').textContent = s.stat3Val;
+
+      // Announcements (Public)
+      const annContainer = document.getElementById('announcements-list');
+      const activeAnns = state.announcements.filter(a => a.active !== false);
+      if (activeAnns.length === 0) {
+        annContainer.innerHTML = `<p class="col-span-full text-center text-sm text-ink/60 py-8">No active announcements right now.</p>`;
+      } else {
+        annContainer.innerHTML = activeAnns.map(a => {
+          const badgeClass = a.category === 'Volunteer Call'
+            ? 'bg-accent/15 text-accent'
+            : a.category === 'Update'
+              ? 'bg-primary/10 text-primary'
+              : 'bg-sage-soft text-primary';
+          return `
+            <article class="rounded-3xl bg-surface border border-primary/10 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider ${badgeClass}">${a.category}</span>
+                  <span class="text-xs text-ink/55">${a.date || ''}</span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-primary mb-2">${a.title}</h3>
+                <p class="text-sm text-ink/75 leading-relaxed">${a.description}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Events (Public)
+      const evtContainer = document.getElementById('events-list');
+      if (state.events.length === 0) {
+        evtContainer.innerHTML = `<p class="col-span-full text-center text-sm text-ink/60 py-8">No events posted yet.</p>`;
+      } else {
+        evtContainer.innerHTML = state.events.map(e => {
+          const isUpcoming = e.status === 'Upcoming';
+          return isUpcoming ? `
+            <article class="rounded-3xl bg-primary text-white p-8 shadow-md flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -bottom-10 -right-10 w-40 h-40 rounded-full bg-accent/20"></div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="px-3.5 py-1 rounded-full bg-accent text-white text-xs font-semibold uppercase tracking-wider">Upcoming Event</span>
+                  <span class="text-xs text-white/75">${e.date}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-3">${e.title}</h3>
+                <div class="space-y-1.5 text-sm text-white/85 mb-5">
+                  <p>🕒 ${e.time || 'TBA'}</p>
+                  <p>📍 ${e.location}</p>
+                </div>
+                <p class="text-sm text-white/80 leading-relaxed mb-7">${e.description}</p>
+              </div>
+              <div class="relative z-10">
+                <button data-event-id="${e.id}" class="open-evt-modal w-full sm:w-auto px-6 py-3 rounded-full bg-white text-primary text-sm font-semibold hover:bg-accent hover:text-white transition-colors cursor-pointer">
+                  View Details / Register
+                </button>
+              </div>
+            </article>
+          ` : `
+            <article class="rounded-3xl bg-surface border border-primary/10 p-8 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span class="px-3.5 py-1 rounded-full bg-sage-soft text-primary text-xs font-semibold uppercase tracking-wider">Recent Highlight</span>
+                  <span class="text-xs text-ink/60">${e.date}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary mb-3">${e.title}</h3>
+                <div class="space-y-1.5 text-sm text-ink/75 mb-5">
+                  <p>📅 ${e.date}</p>
+                  <p>📍 ${e.location}</p>
+                </div>
+                <p class="text-sm text-ink/80 leading-relaxed mb-6">${e.description}</p>
+              </div>
+              <div class="pt-4 border-t border-primary/10 text-xs font-medium text-sage">Completed with community love ✦</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Attach modal listeners
+      document.querySelectorAll('.open-evt-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const evt = state.events.find(x => x.id === btn.dataset.eventId);
+          if (!evt) return;
+          document.getElementById('modal-event-status').textContent = evt.status + ' Event';
+          document.getElementById('modal-event-title').textContent = evt.title;
+          document.getElementById('modal-event-date').textContent = evt.date;
+          document.getElementById('modal-event-time').textContent = evt.time || 'TBA';
+          document.getElementById('modal-event-location').textContent = evt.location;
+          document.getElementById('modal-event-desc').textContent = evt.description;
+          const regLink = document.getElementById('modal-register-link');
+          regLink.href = evt.link || '#volunteer';
+          document.getElementById('event-modal').classList.remove('hidden');
+          document.getElementById('event-modal').classList.add('flex');
+        });
+      });
+
+      renderAdminLists();
+      syncAppearanceInputs();
+      lucide.createIcons();
+    }
+
+    function renderAdminLists() {
+      // Admin Announcements
+      const aList = document.getElementById('admin-announcements-list');
+      aList.innerHTML = state.announcements.map(a => `
+        <div class="p-4 rounded-2xl border border-primary/10 bg-surface flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-soft text-primary">${a.category}</span>
+              <span class="text-[11px] ${a.active !== false ? 'text-emerald-600' : 'text-ink/40'}">${a.active !== false ? 'Active' : 'Hidden'}</span>
+            </div>
+            <p class="font-semibold text-sm text-primary truncate">${a.title}</p>
+            <p class="text-xs text-ink/65 line-clamp-1">${a.description}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-toggle-ann="${a.id}" class="p-1.5 rounded-lg hover:bg-sage-soft text-xs text-primary cursor-pointer" title="Toggle visibility">
+              <i data-lucide="${a.active !== false ? 'eye' : 'eye-off'}" class="w-4 h-4"></i>
+            </button>
+            <button data-edit-ann="${a.id}" class="p-1.5 rounded-lg hover:bg-sage-soft text-xs text-primary cursor-pointer" title="Edit">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button data-del-ann="${a.id}" class="p-1.5 rounded-lg hover:bg-red-50 text-xs text-red-600 cursor-pointer" title="Delete">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-ink/50 text-center py-4">No announcements yet.</p>`;
+
+      // Admin Events
+      const eList = document.getElementById('admin-events-list');
+      eList.innerHTML = state.events.map(e => `
+        <div class="p-4 rounded-2xl border border-primary/10 bg-surface flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-accent/15 text-accent">${e.status}</span>
+            <p class="font-semibold text-sm text-primary mt-1">${e.title}</p>
+            <p class="text-xs text-ink/65">${e.date} &middot; ${e.location}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-edit-evt="${e.id}" class="p-1.5 rounded-lg hover:bg-sage-soft text-primary cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+            <button data-del-evt="${e.id}" class="p-1.5 rounded-lg hover:bg-red-50 text-red-600 cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-ink/50 text-center py-4">No events yet.</p>`;
+
+      // Admin Volunteers
+      document.getElementById('volunteer-count-badge').textContent = state.volunteers.length;
+      const vList = document.getElementById('admin-volunteers-list');
+      vList.innerHTML = state.volunteers.map(v => `
+        <div class="p-4 rounded-2xl border border-primary/10 bg-surface flex items-start justify-between gap-3">
+          <div class="text-xs space-y-1">
+            <p class="font-semibold text-sm text-primary">${v.name}</p>
+            <p class="text-ink/75">${v.institution} &middot; <span class="font-medium">${v.whatsapp}</span></p>
+            <p class="inline-block px-2 py-0.5 rounded-full bg-sage-soft text-primary text-[10px] font-semibold">${v.role}</p>
+            ${v.notes ? `<p class="text-ink/60 italic">"${v.notes}"</p>` : ''}
+            <p class="text-[10px] text-ink/40">${v.timestamp || ''}</p>
+          </div>
+          <button data-del-vol="${v.id}" class="p-1.5 rounded-lg hover:bg-red-50 text-red-600 shrink-0 cursor-pointer" title="Delete entry">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('') || `<p class="text-xs text-ink/50 text-center py-6">No volunteer submissions yet. Try submitting the public form!</p>`;
+
+      // Bind Admin item actions
+      document.querySelectorAll('[data-toggle-ann]').forEach(btn => {
+        btn.onclick = () => toggleAnnouncement(btn.dataset.toggleAnn);
+      });
+      document.querySelectorAll('[data-edit-ann]').forEach(btn => {
+        btn.onclick = () => loadAnnouncementEdit(btn.dataset.editAnn);
+      });
+      document.querySelectorAll('[data-del-ann]').forEach(btn => {
+        btn.onclick = () => deleteAnnouncement(btn.dataset.delAnn);
+      });
+      document.querySelectorAll('[data-edit-evt]').forEach(btn => {
+        btn.onclick = () => loadEventEdit(btn.dataset.editEvt);
+      });
+      document.querySelectorAll('[data-del-evt]').forEach(btn => {
+        btn.onclick = () => deleteEvent(btn.dataset.delEvt);
+      });
+      document.querySelectorAll('[data-del-vol]').forEach(btn => {
+        btn.onclick = () => deleteVolunteer(btn.dataset.delVol);
+      });
+    }
+
+    function syncAppearanceInputs() {
+      const s = state.settings;
+      document.getElementById('edit-banner-show').checked = !!s.bannerShow;
+      document.getElementById('edit-banner-text').value = s.bannerText || '';
+      document.getElementById('edit-banner-link-label').value = s.bannerLinkLabel || '';
+      document.getElementById('edit-banner-link').value = s.bannerLink || '';
+      document.getElementById('edit-hero-headline').value = s.heroHeadline || '';
+      document.getElementById('edit-hero-subheadline').value = s.heroSubheadline || '';
+      document.getElementById('edit-stat-1-val').value = s.stat1Val || '';
+      document.getElementById('edit-stat-2-val').value = s.stat2Val || '';
+      document.getElementById('edit-stat-3-val').value = s.stat3Val || '';
+      document.getElementById('custom-primary').value = s.primaryColor || '#1F4234';
+      document.getElementById('custom-accent').value = s.accentColor || '#C86D51';
+    }
+
+    // ----- DATA MUTATIONS (FIREBASE + LOCAL FALLBACK) -----
+    async function saveSettings(newSettings) {
+      state.settings = { ...state.settings, ...newSettings };
+      renderAll();
+      if (usingFirebase && currentUser) {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'site'), state.settings);
+      }
+      showToast('Saved! Website appearance updated.');
+    }
+
+    async function toggleAnnouncement(id) {
+      const item = state.announcements.find(a => a.id === id);
+      if (!item) return;
+      item.active = item.active === false ? true : false;
+      renderAll();
+      if (usingFirebase && currentUser) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'announcements', id), { active: item.active });
+      }
+      showToast(item.active ? 'Announcement visible' : 'Announcement hidden');
+    }
+
+    function loadAnnouncementEdit(id) {
+      const item = state.announcements.find(a => a.id === id);
+      if (!item) return;
+      document.getElementById('ann-id').value = item.id;
+      document.getElementById('ann-title').value = item.title;
+      document.getElementById('ann-category').value = item.category;
+      document.getElementById('ann-date').value = item.date || '';
+      document.getElementById('ann-desc').value = item.description;
+      document.getElementById('ann-active').checked = item.active !== false;
+      document.getElementById('ann-form-title').textContent = 'Edit Announcement';
+      document.getElementById('ann-cancel-edit').classList.remove('hidden');
+    }
+
+    async function deleteAnnouncement(id) {
+      state.announcements = state.announcements.filter(a => a.id !== id);
+      renderAll();
+      if (usingFirebase && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'announcements', id));
+      }
+      showToast('Announcement deleted.');
+    }
+
+    function loadEventEdit(id) {
+      const item = state.events.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('evt-id').value = item.id;
+      document.getElementById('evt-title').value = item.title;
+      document.getElementById('evt-status').value = item.status;
+      document.getElementById('evt-date').value = item.date;
+      document.getElementById('evt-time').value = item.time || '';
+      document.getElementById('evt-location').value = item.location;
+      document.getElementById('evt-desc').value = item.description;
+      document.getElementById('evt-link').value = item.link || '';
+      document.getElementById('evt-form-title').textContent = 'Edit Event';
+      document.getElementById('evt-cancel-edit').classList.remove('hidden');
+    }
+
+    async function deleteEvent(id) {
+      state.events = state.events.filter(e => e.id !== id);
+      renderAll();
+      if (usingFirebase && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'events', id));
+      }
+      showToast('Event deleted.');
+    }
+
+    async function deleteVolunteer(id) {
+      state.volunteers = state.volunteers.filter(v => v.id !== id);
+      renderAll();
+      if (usingFirebase && currentUser) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'volunteers', id));
+      }
+      showToast('Volunteer entry deleted.');
+    }
+
+    // ----- UI HELPERS: TOAST, MOBILE MENU, EVENT MODAL -----
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+
+    document.getElementById('mobile-menu-btn').onclick = () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    const closeEventModal = () => {
+      const modal = document.getElementById('event-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    document.getElementById('close-event-modal').onclick = closeEventModal;
+    document.getElementById('modal-close-btn').onclick = closeEventModal;
+    document.getElementById('modal-register-link').onclick = closeEventModal;
+    document.getElementById('event-modal').onclick = (e) => {
+      if (e.target.id === 'event-modal') closeEventModal();
+    };
+
+    // ----- INITIALIZE STORAGE (FIREBASE OR IN-MEMORY FALLBACK) -----
+    async function initStorage() {
+      const syncDot = document.getElementById('sync-dot');
+      const syncStatus = document.getElementById('sync-status');
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+          usingFirebase = true;
+
+          if (currentUser) {
+            onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'site'), (snap) => {
+              if (snap.exists()) {
+                state.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+                renderAll();
+              }
+            }, (err) => console.warn('Settings sync error:', err));
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'announcements'), (snap) => {
+              if (!snap.empty) {
+                state.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAll();
+              }
+            }, (err) => console.warn('Announcements sync error:', err));
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'events'), (snap) => {
+              if (!snap.empty) {
+                state.events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAll();
+              }
+            }, (err) => console.warn('Events sync error:', err));
+
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'volunteers'), (snap) => {
+              state.volunteers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+              renderAll();
+            }, (err) => console.warn('Volunteers sync error:', err));
+          }
+
+          syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          syncStatus.textContent = 'Cloud sync active';
+        } else {
+          throw new Error('No cloud config');
+        }
+      } catch (e) {
+        usingFirebase = false;
+        syncDot.className = 'w-2 h-2 rounded-full bg-sage';
+        syncStatus.textContent = 'Local session mode';
+      }
+
+      renderAll();
+    }
+
+    // Admin Drawer Open/Close (Hidden & Protected)
+    const openAdminDrawer = () => {
+      document.getElementById('admin-backdrop').classList.remove('hidden');
+      document.getElementById('admin-drawer').classList.remove('translate-x-full');
+    };
+    const closeAdmin = () => {
+      document.getElementById('admin-backdrop').classList.add('hidden');
+      document.getElementById('admin-drawer').classList.add('translate-x-full');
+    };
+    const openLoginModal = () => {
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-password').value = '';
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('admin-password').focus(), 100);
+      lucide.createIcons();
+    };
+    const closeLoginModal = () => {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    const requestAdminAccess = () => {
+      if (isAdminAuthenticated) {
+        openAdminDrawer();
+      } else {
+        openLoginModal();
+      }
+    };
+
+    // Hidden triggers: #admin URL hash OR Ctrl+Shift+A / Cmd+Shift+A
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#admin') requestAdminAccess();
+    });
+    if (window.location.hash === '#admin') {
+      setTimeout(requestAdminAccess, 250);
+    }
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        requestAdminAccess();
+      }
+    });
+
+    document.getElementById('close-login-modal').onclick = closeLoginModal;
+    document.getElementById('admin-login-modal').onclick = (e) => {
+      if (e.target.id === 'admin-login-modal') closeLoginModal();
+    };
+    document.getElementById('admin-login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('admin-login-error');
+      errEl.classList.add('hidden');
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-password').value;
+
+      // 1. Strict email allowlist check (case-insensitive)
+      if (email !== ALLOWED_ADMIN_EMAIL) {
+        errEl.textContent = 'Access denied: unauthorized email.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // 2. Attempt Firebase Email/Password authentication first if available
+      if (usingFirebase && auth) {
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          currentUser = auth.currentUser;
+          isAdminAuthenticated = true;
+          closeLoginModal();
+          openAdminDrawer();
+          showToast('Admin panel unlocked.');
+          return;
+        } catch (authErr) {
+          // If Firebase Auth rejects, fall through to local SHA-256 check only for preview fallback
+        }
+      }
+
+      // 3. Local/preview fallback using Web Crypto API SHA-256 digest (no plaintext password stored)
+      try {
+        const enteredHash = await sha256Hex(password);
+        if (enteredHash === OWNER_PASSWORD_SHA256) {
+          isAdminAuthenticated = true;
+          closeLoginModal();
+          openAdminDrawer();
+          showToast('Admin panel unlocked.');
+          return;
+        }
+      } catch (cryptoErr) {
+        console.error('Hash verification error:', cryptoErr);
+      }
+
+      errEl.textContent = 'Incorrect password. Access denied.';
+      errEl.classList.remove('hidden');
+    };
+
+    document.getElementById('admin-logout-btn').onclick = async () => {
+      isAdminAuthenticated = false;
+      if (usingFirebase && auth) {
+        try { await signOut(auth); } catch (_) {}
+      }
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      closeAdmin();
+      showToast('Admin panel locked.');
+    };
+
+    document.getElementById('export-csv-btn').onclick = () => {
+      if (!state.volunteers.length) {
+        showToast('No volunteer data to export yet.');
+        return;
+      }
+      const headers = ['Name', 'Institution', 'WhatsApp', 'Role', 'Notes', 'Timestamp'];
+      const rows = state.volunteers.map(v => [
+        v.name, v.institution, v.whatsapp, v.role, v.notes || '', v.timestamp || ''
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'the-margins-volunteers.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported volunteers to CSV.');
+    };
+
+    document.getElementById('close-admin-btn').onclick = closeAdmin;
+    document.getElementById('admin-backdrop').onclick = closeAdmin;
+
+    // Admin Tabs
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll('.admin-tab').forEach(t => {
+          t.classList.remove('border-primary', 'text-primary');
+          t.classList.add('border-transparent', 'text-ink/65');
+        });
+        tab.classList.add('border-primary', 'text-primary');
+        tab.classList.remove('border-transparent', 'text-ink/65');
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+      };
+    });
+
+    // Save Announcement Form
+    document.getElementById('ann-cancel-edit').onclick = () => {
+      document.getElementById('admin-announcement-form').reset();
+      document.getElementById('ann-id').value = '';
+      document.getElementById('ann-form-title').textContent = 'Add New Announcement';
+      document.getElementById('ann-cancel-edit').classList.add('hidden');
+    };
+    document.getElementById('admin-announcement-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('ann-id').value;
+      const payload = {
+        title: document.getElementById('ann-title').value.trim(),
+        category: document.getElementById('ann-category').value,
+        date: document.getElementById('ann-date').value.trim() || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        description: document.getElementById('ann-desc').value.trim(),
+        active: document.getElementById('ann-active').checked,
+      };
+      if (id) {
+        const idx = state.announcements.findIndex(a => a.id === id);
+        if (idx > -1) state.announcements[idx] = { id, ...payload };
+        if (usingFirebase && currentUser) await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'announcements', id), payload);
+      } else {
+        const tempId = 'ann-' + Date.now();
+        state.announcements.unshift({ id: tempId, ...payload });
+        if (usingFirebase && currentUser) await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'announcements'), payload);
+      }
+      document.getElementById('ann-cancel-edit').click();
+      renderAll();
+      showToast('Announcement saved!');
+    };
+
+    // Save Event Form
+    document.getElementById('evt-cancel-edit').onclick = () => {
+      document.getElementById('admin-event-form').reset();
+      document.getElementById('evt-id').value = '';
+      document.getElementById('evt-form-title').textContent = 'Add New Event';
+      document.getElementById('evt-cancel-edit').classList.add('hidden');
+    };
+    document.getElementById('admin-event-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('evt-id').value;
+      const payload = {
+        title: document.getElementById('evt-title').value.trim(),
+        status: document.getElementById('evt-status').value,
+        date: document.getElementById('evt-date').value.trim(),
+        time: document.getElementById('evt-time').value.trim(),
+        location: document.getElementById('evt-location').value.trim(),
+        description: document.getElementById('evt-desc').value.trim(),
+        link: document.getElementById('evt-link').value.trim() || '#volunteer',
+      };
+      if (id) {
+        const idx = state.events.findIndex(ev => ev.id === id);
+        if (idx > -1) state.events[idx] = { id, ...payload };
+        if (usingFirebase && currentUser) await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'events', id), payload);
+      } else {
+        const tempId = 'evt-' + Date.now();
+        state.events.unshift({ id: tempId, ...payload });
+        if (usingFirebase && currentUser) await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'events'), payload);
+      }
+      document.getElementById('evt-cancel-edit').click();
+      renderAll();
+      showToast('Event saved!');
+    };
+
+    // Theme Presets & Custom Colors
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.preset;
+        const p = THEME_PRESETS[key];
+        document.getElementById('custom-primary').value = p.primary;
+        document.getElementById('custom-accent').value = p.accent;
+        state.settings.preset = key;
+        state.settings.primaryColor = p.primary;
+        state.settings.accentColor = p.accent;
+        applyTheme(state.settings);
+      };
+    });
+    document.getElementById('custom-primary').oninput = (e) => {
+      state.settings.primaryColor = e.target.value;
+      applyTheme(state.settings);
+    };
+    document.getElementById('custom-accent').oninput = (e) => {
+      state.settings.accentColor = e.target.value;
+      applyTheme(state.settings);
+    };
+    document.getElementById('save-settings-btn').onclick = () => {
+      saveSettings({
+        bannerShow: document.getElementById('edit-banner-show').checked,
+        bannerText: document.getElementById('edit-banner-text').value.trim(),
+        bannerLinkLabel: document.getElementById('edit-banner-link-label').value.trim(),
+        bannerLink: document.getElementById('edit-banner-link').value.trim(),
+        heroHeadline: document.getElementById('edit-hero-headline').value.trim(),
+        heroSubheadline: document.getElementById('edit-hero-subheadline').value.trim(),
+        stat1Val: document.getElementById('edit-stat-1-val').value.trim(),
+        stat2Val: document.getElementById('edit-stat-2-val').value.trim(),
+        stat3Val: document.getElementById('edit-stat-3-val').value.trim(),
+        primaryColor: document.getElementById('custom-primary').value,
+        accentColor: document.getElementById('custom-accent').value,
+      });
+    };
+    document.getElementById('reset-defaults-btn').onclick = () => {
+      saveSettings({ ...DEFAULT_SETTINGS });
+    };
+
+    // Public Volunteer Form
+    document.getElementById('volunteer-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('form-error');
+      err.classList.add('hidden');
+      const name = document.getElementById('v-name').value.trim();
+      const institution = document.getElementById('v-institution').value.trim();
+      const whatsapp = document.getElementById('v-whatsapp').value.trim();
+      const role = document.getElementById('v-role').value;
+      const notes = document.getElementById('v-notes').value.trim();
+
+      if (!name || !institution || !whatsapp || !role) {
+        err.textContent = 'Please complete all required fields.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const payload = {
+        name,
+        institution,
+        whatsapp,
+        role,
+        notes,
+        timestamp: new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }),
+      };
+
+      const tempId = 'vol-' + Date.now();
+      state.volunteers.unshift({ id: tempId, ...payload });
+      if (usingFirebase && currentUser) {
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'volunteers'), payload);
+      }
+      e.target.reset();
+      renderAll();
+      showToast(`Thank you, ${name}! Your interest has been recorded.`);
+    };
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Boot
+    initStorage();
+  </script>
+</body>
+</html>

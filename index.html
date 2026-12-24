@@ -1,106 +1,396 @@
 <!DOCTYPE html>
-<html lang="id">
+
+<html class="scroll-smooth" lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Margins — Formulir Pendaftaran</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f8f5f2; color: #222; padding: 24px 16px; display: flex; justify-content: center; }
-    .card { background: #fff; width: 100%; max-width: 480px; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-    h1 { font-size: 1.4rem; margin-bottom: 6px; }
-    p.subtitle { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; margin-top: 14px; }
-    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 0.95rem; }
-    textarea { resize: vertical; min-height: 80px; }
-    button { width: 100%; margin-top: 20px; padding: 12px; border: none; border-radius: 10px; background: #1f1f1f; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status { margin-top: 14px; font-size: 0.9rem; text-align: center; padding: 10px; border-radius: 8px; display: none; }
-    .status.ok { display: block; background: #e8f5e9; color: #2e7d32; }
-    .status.err { display: block; background: #ffebee; color: #c62828; }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Margins | Education &amp; Community Action</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--color-canvas)',
+            surface: 'var(--color-surface)',
+            primary: 'var(--color-primary)',
+            'primary-dark': 'var(--color-primary-dark)',
+            sage: 'var(--color-sage)',
+            'sage-soft': 'var(--color-sage-soft)',
+            accent: 'var(--color-accent)',
+            'accent-dark': 'var(--color-accent-dark)',
+            ink: 'var(--color-ink)',
+            sand: 'var(--color-sand)',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    :root {
+      --color-canvas: #F9F7F2;
+      --color-surface: #FFFFFF;
+      --color-primary: #1E3A2F;
+      --color-primary-dark: #152921;
+      --color-sage: #8FA89B;
+      --color-sage-soft: #E8EFEA;
+      --color-accent: #C97A5B;
+      --color-accent-dark: #B06548;
+      --color-ink: #1F2937;
+      --color-sand: #F0ECE3;
+    }
+
+    body {
+      background-color: var(--color-canvas);
+      color: var(--color-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .arch-pattern {
+      background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 16%, transparent) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Admin drawer smooth slide */
+    #admin-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  
+    /* Mobile readability: prevent automatic zoom when focusing form fields. */
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { overflow-wrap: anywhere; }
+      h1 { font-size: clamp(2rem, 8vw, 3rem) !important; }
+    }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>The Margins</h1>
-    <p class="subtitle">Formulir Pendaftaran</p>
+<body class="bg-canvas text-ink antialiased overflow-x-hidden">
+<!-- ==================== 1. LIVE ANNOUNCEMENT BANNER ==================== -->
+<div class="hidden w-full bg-primary text-white text-xs sm:text-sm py-2.5 px-4 transition-colors" id="top-banner">
+<div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+<span class="font-medium" id="top-banner-text"></span>
+<a class="underline underline-offset-2 font-semibold text-white hover:opacity-85 inline-flex items-center gap-1" href="#events" id="top-banner-link">Learn more</a>
+</div>
+</div>
+<!-- ==================== 2. STICKY NAVIGATION BAR ==================== -->
+<header class="sticky top-0 z-40 w-full bg-canvas/90 backdrop-blur-md border-b border-primary/10">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 md:h-20">
+<!-- Brand Wordmark -->
+<a class="flex items-center gap-2.5 group" href="#top">
+<span class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-serif font-bold text-base transition-transform group-hover:scale-105">
+            M
+          </span>
+<div class="flex flex-col leading-tight">
+<span class="font-serif text-base sm:text-lg font-semibold tracking-tight text-primary">The Margins</span>
 
-    <form id="registrationForm" action="https://formspree.io/f/mjyrpqyg" method="POST">
-      <label for="name">Nama Lengkap</label>
-      <input type="text" id="name" name="name" placeholder="Nama lengkap kamu" required />
+</div>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink/80">
+<a class="hover:text-primary transition-colors" href="#about">About</a>
+<a class="hover:text-primary transition-colors" href="#programs">Programs</a>
+<a class="hover:text-primary transition-colors" href="#announcements">Announcements</a>
+<a class="hover:text-primary transition-colors" href="#events">Activities</a>
+<a class="hover:text-primary transition-colors" href="#leadership">Leadership</a>
+<a class="hover:text-primary transition-colors" href="#volunteer">Volunteer</a>
+</nav>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2.5">
+<a class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-white text-sm font-medium hover:bg-accent transition-colors shadow-sm" href="#volunteer">
+            Join Us
+          </a>
+<button aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl text-primary hover:bg-sage-soft transition-colors" id="mobile-menu-btn" type="button">
+<i class="w-6 h-6" data-lucide="menu"></i>
+</button>
+</div>
+</div>
+<!-- Mobile Menu -->
+<div class="hidden lg:hidden pb-5 pt-2 border-t border-primary/10" id="mobile-menu">
+<div class="flex flex-col space-y-1 text-sm font-medium text-ink/90">
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#about">About</a>
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#programs">Programs</a>
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#announcements">Announcements</a>
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#events">Activities</a>
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#leadership">Leadership</a>
+<a class="mobile-link px-3 py-2.5 rounded-xl hover:bg-sage-soft hover:text-primary" href="#volunteer">Volunteer</a>
+</div>
+</div>
+</div>
+</header>
+<main id="top">
+<!-- ==================== 3. HERO SECTION ==================== -->
+<section class="relative overflow-hidden py-14 md:py-22 lg:py-26">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Left Copy -->
+<div class="lg:col-span-7 space-y-6 visible">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft text-primary text-xs font-semibold uppercase tracking-widest">
+<span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              Community · Semarang
+            </div>
+<h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.12] tracking-tight text-primary" id="hero-headline">Education, Creativity &amp; Community Action</h1>
+<p class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl" id="hero-subheadline">The Margins is a community based in Semarang, Indonesia, working to expand access to literacy, creative expression, and shared learning. We welcome people who want to volunteer, join the organization, or start a local chapter.</p>
+<div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+<a class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white text-sm sm:text-base font-medium hover:bg-primary-dark transition-all shadow-sm" href="#programs">
+                Explore Programs
+                <i class="w-4 h-4" data-lucide="arrow-right"></i>
+</a>
+<a class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-primary/25 text-primary text-sm sm:text-base font-medium hover:bg-sage-soft transition-all" href="#volunteer">Get Involved</a>
+</div>
+</div>
+<!-- Hero Right Quick Stats Card -->
+<div class="lg:col-span-5 visible">
+<div class="relative mx-auto max-w-md lg:max-w-none">
+<div class="absolute -inset-3 rounded-[2.25rem] arch-pattern opacity-70 -z-10"></div>
+<div class="rounded-[2rem] bg-primary text-white p-7 sm:p-9 shadow-xl relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-accent/25"></div>
+<div class="absolute bottom-6 -left-8 w-24 h-24 rounded-full bg-sage/25"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-6">
+<p class="text-xs uppercase tracking-[0.2em] text-white/70 font-medium">
+                      Community Snapshot
+                    </p>
+<span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium">2026–2027</span>
+</div>
+<div class="space-y-6 divide-y divide-white/15">
+<div class="flex items-baseline justify-between gap-4">
+<div>
+<p class="font-serif text-4xl font-semibold" id="stat-1-value">4</p>
+<p class="text-sm text-white/80 mt-1" id="stat-1-label">Core Programs</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium">Semarang</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between gap-4">
+<div>
+<p class="font-serif text-4xl font-semibold" id="stat-2-value">Open</p>
+<p class="text-sm text-white/80 mt-1" id="stat-2-label">Chapter Applications</p>
+</div>
+<span class="text-xs text-white/75 text-right max-w-[140px]">Panti Pudakpayung &amp; Panti Grafika</span>
+</div>
+<div class="pt-6 flex items-baseline justify-between gap-4">
+<div>
+<p class="font-serif text-3xl sm:text-4xl font-semibold text-accent" id="stat-3-value">Planned</p>
+<p class="text-sm text-white/80 mt-1" id="stat-3-label">Ruang Tumbuh</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-accent/25 text-xs font-medium">Grades 1–6</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 4. ABOUT US & MISSION ==================== -->
+<section class="py-16 md:py-24 bg-sand/70 border-y border-primary/10" id="about">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<div class="lg:col-span-4">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">About Us</p>
+<h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary leading-tight">
+              Small, Consistent Acts That Create Lasting Change
+            </h2>
+</div>
+<div class="lg:col-span-8 space-y-5 text-ink/85 text-base sm:text-lg leading-relaxed">
+<p>
+<strong>The Margins</strong> is a community focused on education and social inclusion rooted in Semarang. We believe that meaningful social impact doesn't require massive budgets—it requires showing up consistently with empathy, structure, and a willingness to learn alongside the communities we serve.
+            </p>
+<p>
+              By mobilizing students and young volunteers across Semarang, we design practical, zero-cost, high-impact programs focused on foundational literacy, numeracy, and creative well-being for children in local partner homes.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+<div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+<p class="font-serif text-lg font-semibold text-primary mb-1">Zero-Cost Access</p>
+<p class="text-sm text-ink/75 leading-relaxed">Free learning sessions powered by community generosity and youth time.</p>
+</div>
+<div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+<p class="font-serif text-lg font-semibold text-primary mb-1">Practical Focus</p>
+<p class="text-sm text-ink/75 leading-relaxed">Hands-on English, math, and creative workshops tailored to confidence.</p>
+</div>
+<div class="rounded-2xl bg-surface p-5 border border-primary/10 shadow-sm">
+<p class="font-serif text-lg font-semibold text-primary mb-1">Youth Volunteerism</p>
+<p class="text-sm text-ink/75 leading-relaxed">A welcoming space for Semarang students to lead, collaborate, and grow.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 5. FLAGSHIP PROGRAM: RUANG TUMBUH ==================== -->
+<section class="py-16 md:py-24" id="programs"><div class="max-w-6xl mx-auto px-4"><p class="text-xs uppercase tracking-widest text-accent">What we do</p><h2 class="font-serif text-3xl text-primary mb-8">Our Programs</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-5"><article class="rounded-3xl bg-surface border border-primary/10 p-7"><h3 class="font-serif text-2xl text-primary mb-3">Little Joy</h3><p>Creative activities that make space for children to explore, play, and express themselves.</p></article><article class="rounded-3xl bg-surface border border-primary/10 p-7"><h3 class="font-serif text-2xl text-primary mb-3">Open Pages</h3><p>Book sharing, reading sessions, and literacy activities that make stories more accessible.</p></article><article class="rounded-3xl bg-surface border border-primary/10 p-7"><h3 class="font-serif text-2xl text-primary mb-3">Perspective Notes</h3><p>A space for young people to reflect, exchange ideas, and explore different perspectives through writing.</p></article><article class="rounded-3xl bg-surface border border-primary/10 p-7"><h3 class="font-serif text-2xl text-primary mb-3">Shared Table</h3><p>Community gatherings that bring people together through food, conversation, and sharing.</p></article></div><article class="mt-8 p-7 rounded-3xl bg-sage-soft"><p class="text-xs uppercase tracking-widest">Planned collaboration</p><h3 class="font-serif text-2xl my-3">Ruang Tumbuh</h3><p>A planned collaboration between The Margins, Jejak Ide, and State of Youth to support children’s foundational English and mathematics learning.</p></article></div></section>
+<!-- ==================== 6. ANNOUNCEMENTS & UPDATES (DYNAMIC) ==================== -->
+<section class="py-16 bg-sage-soft" id="announcements"><div class="max-w-6xl mx-auto px-4"><p class="text-xs uppercase tracking-widest text-accent">Latest Updates</p><h2 class="font-serif text-3xl text-primary mb-6">Announcements</h2><article class="bg-surface rounded-3xl p-7 border border-primary/10"><p class="text-xs uppercase tracking-widest text-accent">Applications open</p><h3 class="font-serif text-2xl text-primary my-3">Open Chapter — Start a Local Chapter</h3><p class="mb-5">Bring The Margins to your city. Apply to start a local chapter and help build a community centered on literacy, creativity, and shared learning.</p><a class="inline-block bg-primary text-white rounded-full px-6 py-3" href="#volunteer" id="chapter-link">Start a Chapter</a></article></div></section>
+<!-- ==================== 7. UPCOMING & RECENT EVENTS (DYNAMIC) ==================== -->
+<section class="py-16" id="events"><div class="max-w-6xl mx-auto px-4"><h2 class="font-serif text-3xl text-primary mb-8">Past Activities</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><article class="rounded-3xl bg-surface border border-primary/10 p-6"><p class="text-sm text-accent">24 October 2026</p><h3 class="font-serif text-xl text-primary my-3">Sweet Moments</h3><p class="text-sm mb-3">Panti Asuhan Darul Falah Al Husainiyyah</p><p>Decorating donuts together.</p></article><article class="rounded-3xl bg-surface border border-primary/10 p-6"><p class="text-sm text-accent">21 November 2026</p><h3 class="font-serif text-xl text-primary my-3">A Page to Keep</h3><p class="text-sm mb-3">Panti Asuhan dan Pondok Pesantren Anwariyah Hasaniyah</p><p>Bookmark decorating, book donations, and reading together.</p></article><article class="rounded-3xl bg-surface border border-primary/10 p-6"><p class="text-sm text-accent">19 December 2026</p><h3 class="font-serif text-xl text-primary my-3">Paint Your Dreams</h3><p class="text-sm mb-3">Panti Asuhan Darul Falah Al Husainiyyah</p><p>Decorating pencil pouches inspired by future dreams.</p></article></div></div></section>
+<!-- ==================== 8. LEADERSHIP / TEAM SECTION ==================== -->
+<section class="py-16 md:py-24 bg-sand/70 border-y border-primary/10" id="leadership">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-xl mx-auto mb-12">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-3">Our Leadership</p>
+<h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary">
+            Meet the Margins Team
+          </h2>
+<p class="mt-3 text-sm sm:text-base text-ink/75">
+            Dedicated youth organizers guiding community partnerships, volunteer coordination, and weekly sessions in Semarang and beyond.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+<div class="rounded-3xl bg-surface border border-primary/10 p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+<div class="w-24 h-24 rounded-full bg-primary text-white font-serif text-3xl font-semibold flex items-center justify-center mx-auto mb-5 ring-4 ring-sage-soft">
+              D
+            </div>
+<h3 class="font-serif text-2xl font-semibold text-primary">Dhea Putri Rahmawati</h3>
+<p class="text-xs font-semibold uppercase tracking-widest text-accent mt-1 mb-3">Founder &amp; Lead</p>
+<p class="text-sm text-ink/75 leading-relaxed">
+              Leading community vision, external collaborations, and grassroots community outreach across Semarang.
+            </p>
+</div>
+<div class="rounded-3xl bg-surface border border-primary/10 p-8 text-center shadow-sm hover:shadow-md transition-shadow">
+<div class="w-24 h-24 rounded-full bg-sage text-white font-serif text-3xl font-semibold flex items-center justify-center mx-auto mb-5 ring-4 ring-sage-soft">
+              N
+            </div>
+<h3 class="font-serif text-2xl font-semibold text-primary">Benita Hadi Putri</h3>
+<p class="text-xs font-semibold uppercase tracking-widest text-accent mt-1 mb-3">Co-Lead</p>
+<p class="text-sm text-ink/75 leading-relaxed">
+              Supporting volunteer operations, program continuity, and warm on-the-ground experiences for every session.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 9. VOLUNTEER INTEREST / REGISTRATION FORM ==================== -->
+<section class="py-16 md:py-24" id="volunteer">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="rounded-[2rem] bg-surface border border-primary/10 p-7 sm:p-10 md:p-12 shadow-sm">
+<div class="text-center max-w-xl mx-auto mb-9">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-2">Get Involved</p>
+<h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary">Get Involved</h2>
+<p class="mt-3 text-sm sm:text-base text-ink/75">Choose how you would like to get involved with The Margins.</p>
+</div>
+<form action="https://formspree.io/f/mjyrpqyg" class="space-y-5" id="volunteer-form" method="POST">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-sm font-medium text-primary mb-1.5" for="v-name">Full Name</label>
+<input class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" id="v-name" name="name" placeholder="e.g., Abygail Sharone" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-primary mb-1.5" for="v-institution">School / Institution</label>
+<input class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" id="v-institution" name="institution" placeholder="e.g., Universitas Diponegoro" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-sm font-medium text-primary mb-1.5" for="v-whatsapp">WhatsApp Number</label>
+<input class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" id="v-whatsapp" name="whatsapp" placeholder="e.g., 081234567890" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-primary mb-1.5" for="v-role">Role / Area of Interest</label>
+<select class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" id="v-role" name="interest" required=""><option disabled="" selected="" value="">Select an area</option><option value="Start a Chapter">Start a Chapter</option><option value="Join as a Volunteer">Join as a Volunteer</option><option value="Join The Margins">Join The Margins</option></select>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-primary mb-1.5" for="v-notes">Short Note (Optional)</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-primary/20 bg-canvas text-ink text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition" id="v-notes" name="notes" placeholder="Tell us briefly why you'd like to join..." rows="2"></textarea>
+</div>
+<div class="pt-2">
+<button class="w-full py-3.5 rounded-full bg-primary text-white text-sm sm:text-base font-medium hover:bg-accent transition-colors shadow-sm cursor-pointer" type="submit">
+                Submit Volunteer Interest
+              </button>
+</div>
+<p aria-live="polite" class="hidden text-center text-sm text-accent-dark font-medium" id="form-error" role="status"></p>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== 10. FOOTER ==================== -->
+<footer class="bg-primary text-white/90 py-14">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+<div class="md:col-span-5">
+<div class="flex items-center gap-2.5 mb-4">
+<span class="w-8 h-8 rounded-full bg-white text-primary flex items-center justify-center font-serif font-bold text-sm">M</span>
+<span class="font-serif text-xl font-semibold text-white">The Margins</span>
+</div>
+<p class="text-sm text-white/75 leading-relaxed max-w-sm">
+            Youth-led community outreach and educational initiative rooted in Semarang, Central Java.
+          </p>
+</div>
+<div class="md:col-span-3">
+<h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mb-4">Quick Links</h4>
+<ul class="space-y-2.5 text-sm text-white/85">
+<li><a class="hover:text-accent transition-colors" href="#about">About Us</a></li>
+<li><a class="hover:text-accent transition-colors" href="#programs">RUANG TUMBUH</a></li>
+<li><a class="hover:text-accent transition-colors" href="#announcements">Announcements</a></li>
+<li><a class="hover:text-accent transition-colors" href="#events">Activities</a></li>
+<li><a class="hover:text-accent transition-colors" href="#volunteer">Join Us</a></li>
+</ul>
+</div>
+<div class="md:col-span-4">
+<h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 mb-4">Connect</h4>
+<ul class="space-y-2.5 text-sm text-white/85">
+<li>
+<a class="inline-flex items-center gap-2 hover:text-accent transition-colors" href="https://instagram.com/themargins.id" rel="noopener noreferrer" target="_blank">Instagram (@themargins.id)</a>
+</li>
+<li>
+<a class="inline-flex items-center gap-2 hover:text-accent transition-colors" href="mailto:themargins.id@gmail.com" rel="noopener noreferrer" target="_blank">themargins.id@gmail.com</a>
+</li>
+<li class="inline-flex items-center gap-2 text-white/75">
+<i class="w-4 h-4 text-accent" data-lucide="map-pin"></i>
+              Semarang, Central Java
+            </li>
+</ul>
+</div>
+</div>
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+<p>© 2026 The Margins. All rights reserved.</p>
+<p>Youth-Led Education &amp; Community Action</p>
+</div>
+</div>
+</footer>
+<!-- ==================== EVENT DETAILS MODAL ==================== -->
 
-      <label for="type">Kategori / Peran</label>
-      <select id="type" name="type" required>
-        <option value="">Pilih kategori...</option>
-        <option value="Volunteer">Volunteer</option>
-        <option value="Participant">Participant</option>
-        <option value="Partner">Partner</option>
-      </select>
+<!-- ==================== HIDDEN ADMIN LOGIN MODAL ==================== -->
 
-      <label for="city">Kota / Domisili</label>
-      <input type="text" id="city" name="city" placeholder="Contoh: Semarang" required />
+<!-- ==================== ADMIN PANEL SLIDE-OVER DRAWER ==================== -->
 
-      <label for="whatsapp">Nomor WhatsApp</label>
-      <input type="tel" id="whatsapp" name="whatsapp" placeholder="+6281234567890" required />
 
-      <label for="program">Program yang Diminati</label>
-      <input type="text" id="program" name="program" placeholder="Contoh: RUANG TUMBUH" />
+<!-- ==================== TOAST NOTIFICATION ==================== -->
 
-      <label for="note">Catatan Tambahan</label>
-      <textarea id="note" name="note" placeholder="Tulis pesan atau pertanyaan singkat (opsional)"></textarea>
+<!-- ==================== FIREBASE & APP LOGIC ==================== -->
 
-      <button type="submit" id="submitBtn">Kirim Pendaftaran</button>
-      <div id="status" class="status"></div>
-    </form>
-  </div>
-
-  <script>
-    const FORMSPREE_URL = "https://formspree.io/f/mjyrpqyg";
-    const form = document.getElementById("registrationForm");
-    const statusEl = document.getElementById("status");
-    const submitBtn = document.getElementById("submitBtn");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Mengirim...";
-      statusEl.className = "status";
-      statusEl.textContent = "";
-
-      const payload = {
-        name: form.name.value.trim(),
-        type: form.type.value,
-        city: form.city.value.trim(),
-        whatsapp: form.whatsapp.value.trim(),
-        program: form.program.value.trim(),
-        note: form.note.value.trim()
-      };
-
-      try {
-        const res = await fetch(FORMSPREE_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          statusEl.className = "status ok";
-          statusEl.textContent = "Pendaftaran berhasil dikirim! Cek email atau WhatsApp untuk informasi selanjutnya.";
-          form.reset();
-        } else {
-          throw new Error("Gagal mengirim form");
-        }
-      } catch (err) {
-        statusEl.className = "status err";
-        statusEl.textContent = "Terjadi kendala saat mengirim. Coba lagi sebentar lagi.";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Kirim Pendaftaran";
-      }
-    });
-  </script>
-</body>
+<script>
+const menu=document.getElementById('mobile-menu');
+document.getElementById('mobile-menu-btn').addEventListener('click',()=>menu.classList.toggle('hidden'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.add('hidden')));
+document.getElementById('chapter-link').addEventListener('click',()=>{document.getElementById('v-role').value='Start a Chapter';});
+const form=document.getElementById('volunteer-form'), status=document.getElementById('form-error');
+form.addEventListener('submit',async e=>{e.preventDefault(); const btn=form.querySelector('button[type=submit]');btn.disabled=true;status.classList.remove('hidden');status.textContent='Sending…';try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw Error();form.reset();status.textContent='Thank you! Your submission has been received.';}catch(err){status.textContent='Could not send. Please try again.';}finally{btn.disabled=false;}});
+if(window.lucide)lucide.createIcons();
+</script></body>
 </html>
